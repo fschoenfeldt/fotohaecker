@@ -11,6 +11,23 @@ defmodule FotohaeckerWeb.LiveHelpers do
   use Gettext, backend: FotohaeckerWeb.Gettext
 
   @doc """
+  Picks the allowed `fields` from string-keyed form params into an atom-keyed map.
+
+  Everything else the client sends is dropped, e.g. LiveView's `_unused_*`
+  markers or schema fields it must not set, like `user_id`.
+
+  ## Examples
+
+      iex> LiveHelpers.take_form_params(%{"title" => "a", "_unused_title" => "", "user_id" => "x"}, [:title, :tags])
+      %{title: "a"}
+  """
+  def take_form_params(params, fields) do
+    for field <- fields, {:ok, value} <- [Map.fetch(params, Atom.to_string(field))], into: %{} do
+      {field, value}
+    end
+  end
+
+  @doc """
   Renders a live component inside a modal.
 
   The rendered modal receives a `:return_to` option to properly update
@@ -48,12 +65,12 @@ defmodule FotohaeckerWeb.LiveHelpers do
       >
         <div class="flex justify-between">
           <%= if Map.get(assigns, :title) do %>
-            <h2 class="text-signature-grey" id="modalLabel" class="phx-modal-title"><%= @title %></h2>
+            <h2 class="text-signature-grey" id="modalLabel" class="phx-modal-title">{@title}</h2>
           <% end %>
           <%= if @return_to do %>
             <.link patch={@return_to} phx-click={hide_modal()} id="close" class="phx-modal-close">
               <Heroicons.x_mark class="w-6 h-6" />
-              <span class="sr-only"><%= gettext("close") %></span>
+              <span class="sr-only">{gettext("close")}</span>
             </.link>
           <% else %>
             <a id="close" href="#" class="phx-modal-close" phx-click={hide_modal()}>
@@ -62,7 +79,7 @@ defmodule FotohaeckerWeb.LiveHelpers do
           <% end %>
         </div>
 
-        <%= render_slot(@inner_block) %>
+        {render_slot(@inner_block)}
       </div>
     </div>
     """
@@ -92,22 +109,22 @@ defmodule FotohaeckerWeb.LiveHelpers do
                                              |> Map.get(:user_id),
                user_id                    <- maybe_user_id_from_photo || maybe_user_id_from_recipe do %>
         <%= if user_id === nil do %>
-          <%= gettext("by an anonymous user") %>
+          {gettext("by an anonymous user")}
         <% else %>
           <%= case Fotohaecker.UserManagement.get(user_id) do %>
             <% {:ok, user} -> %>
               <a href={user_route(user_id)}>
-                <%= gettext("by %{user}", %{user: user.nickname}) %>
+                {gettext("by %{user}", %{user: user.nickname})}
               </a>
             <% _ -> %>
               <%= if Fotohaecker.UserManagement.is_implemented?() do %>
                 <a href={user_route(user_id)}>
-                  <%= gettext("by user_id %{user_id}", %{
+                  {gettext("by user_id %{user_id}", %{
                     user_id: user_id
-                  }) %>
+                  })}
                 </a>
               <% else %>
-                <%= gettext("by user %{user_id}", %{user_id: user_id}) %>
+                {gettext("by user %{user_id}", %{user_id: user_id})}
               <% end %>
           <% end %>
         <% end %>

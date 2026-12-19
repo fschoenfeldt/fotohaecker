@@ -103,7 +103,7 @@ msgstr ""
 msgid "Something went wrong uploading your photo: %{message}"
 msgstr ""
 
-#: lib/fotohaecker/content/upload_photo.ex:68
+#: lib/fotohaecker/content/upload_photo.ex:66
 #, elixir-autogen, elixir-format
 msgid "photo compression failed"
 msgstr ""

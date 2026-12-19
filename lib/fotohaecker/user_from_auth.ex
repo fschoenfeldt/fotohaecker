@@ -6,7 +6,6 @@ defmodule Fotohaecker.UserFromAuth do
   https://github.com/ueberauth/ueberauth_example/blob/master/lib/ueberauth_example/user_from_auth.ex
   """
   require Logger
-  require Jason
 
   alias Ueberauth.Auth
 

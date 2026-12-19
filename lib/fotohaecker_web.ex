@@ -16,7 +16,9 @@ defmodule FotohaeckerWeb do
 
   def controller do
     quote do
-      use Phoenix.Controller, namespace: FotohaeckerWeb, formats: [:json]
+      use Phoenix.Controller,
+        formats: [:json],
+        layouts: [html: {FotohaeckerWeb.LayoutView, :app}]
 
       import Plug.Conn
       use Gettext, backend: FotohaeckerWeb.Gettext
@@ -108,8 +110,7 @@ defmodule FotohaeckerWeb do
 
   defp view_helpers do
     quote do
-      # Use all HTML functionality (forms, tags, etc)
-      use Phoenix.HTML
+      import Phoenix.HTML
 
       # Import LiveView and .heex helpers (live_render, live_patch, <.form>, etc)
       import Phoenix.Component

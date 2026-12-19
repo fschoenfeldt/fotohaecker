@@ -5,7 +5,7 @@
 </p>
 
 <%!-- @callback_url --%>
-<%= form_tag @callback_url, method: "post" do %>
+<.form for={%{}} action={@callback_url} method="post">
   <fieldset>
     <legend>Authentication Information</legend>
 
@@ -42,4 +42,4 @@
   </fieldset> --%>
 
   <input class="button" type="submit" value="Login" />
-<% end %>
+</.form>

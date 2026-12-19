@@ -68,8 +68,7 @@ defmodule FotohaeckerWeb.Router do
 
     live "/:locale/photos/:id", PhotoLive.Show, :show
 
-    # FIME: missing live view for recipe list
-    live "/:locale/recipes", RecipeLive.Home, :index
+    # no recipe list yet: re-add `live "/:locale/recipes", RecipeLive.Home, :index` with it
     live "/:locale/recipes/:id", RecipeLive.Show, :show
 
     post "/:locale/search", SearchController, :search

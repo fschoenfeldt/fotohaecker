@@ -12,12 +12,12 @@ defmodule FotohaeckerWeb.IndexLive.Home.PhotosComponent do
       <%!-- #TODO do this via form, with single select that can be more accessible --%>
       <div class="flex justify-between">
         <div class="dark:text-gray-50">
-          <%= gettext("showing %{limit} out of %{amount} photos",
+          {gettext("showing %{limit} out of %{amount} photos",
             amount: @photos.amount,
             limit: @user_display_options.limit
-          ) %>
+          )}
         </div>
-        <p class="sr-only"><%= gettext("sort by") %></p>
+        <p class="sr-only">{gettext("sort by")}</p>
         <ul class="sortby-options">
           <li>
             <a
@@ -26,7 +26,7 @@ defmodule FotohaeckerWeb.IndexLive.Home.PhotosComponent do
               href="#"
               class={"sortby-options__option" <> sort_active(@user_display_options.order, :desc_inserted_at)}
             >
-              <%= gettext("latest") %> <span class="sr-only"><%= gettext("(active)") %></span>
+              {gettext("latest")} <span class="sr-only">{gettext("(active)")}</span>
             </a>
           </li>
           <li>
@@ -36,7 +36,7 @@ defmodule FotohaeckerWeb.IndexLive.Home.PhotosComponent do
               href="#"
               class={"sortby-options__option" <> sort_active(@user_display_options.order, :asc_inserted_at)}
             >
-              <%= gettext("oldest") %>
+              {gettext("oldest")}
             </a>
           </li>
         </ul>
@@ -45,7 +45,7 @@ defmodule FotohaeckerWeb.IndexLive.Home.PhotosComponent do
       <%= if Enum.empty?(@photos) do %>
         <div class="text-center">
           <p class="text-gray-500 dark:text-gray-400 italic">
-            <%= gettext("no photos, yet...") %>
+            {gettext("no photos, yet...")}
           </p>
         </div>
       <% else %>
@@ -65,7 +65,7 @@ defmodule FotohaeckerWeb.IndexLive.Home.PhotosComponent do
               phx-click="show_more_photos"
               data-testid="show_more_photos_button"
             >
-              <%= gettext("show more") %>
+              {gettext("show more")}
             </button>
           </div>
         <% end %>

@@ -56,9 +56,9 @@ defmodule FotohaeckerWeb.RecipeLive.Show do
         }
         "}
         >
-          <h1><%= gettext("Recipe") %>: <%= @recipe.title %></h1>
+          <h1>{gettext("Recipe")}: {@recipe.title}</h1>
           <p>
-            <%= gettext("Posted on") %>
+            {gettext("Posted on")}
             <span x-text="inserted_at"><%= post_date %></span>,
             <.user_profile_link recipe={@recipe} />
           </p>
@@ -73,15 +73,15 @@ defmodule FotohaeckerWeb.RecipeLive.Show do
             <img src={preview_path} alt="Cover photo" />
             <% else _ -> %>
               <%!-- # FIXME: is this text neccessary? --%>
-              <p><%= gettext("no cover photo.") %></p>
+              <p>{gettext("no cover photo.")}</p>
           <% end %>
-          <%= Phoenix.HTML.raw(@description_as_ast) %>
-          <h2><%= gettext("Settings") %>:</h2>
+          {Phoenix.HTML.raw(@description_as_ast)}
+          <h2>{gettext("Settings")}:</h2>
           <.recipe_settings recipe={@recipe} />
         </article>
       <% end %>
       <div class="max-w-3xl mx-auto">
-        <h2><%= gettext("Photos using this recipe") %>:</h2>
+        <h2>{gettext("Photos using this recipe")}:</h2>
         <ul
           class="grid gap-4 grid-cols-2 md:grid-cols-4 lg:grid-cols-5 max-w-[1200px]"
           data-testid="recipe_list--photo"
@@ -97,16 +97,16 @@ defmodule FotohaeckerWeb.RecipeLive.Show do
 
   defp recipe_settings(%{recipe: %Recipe{brand: "fujifilm"}} = assigns) do
     ~H"""
-    <%= Phoenix.HTML.raw(render_map(@recipe.settings)) %>
+    {Phoenix.HTML.raw(render_map(@recipe.settings))}
     """
   end
 
   defp recipe_settings(%{recipe: %Recipe{brand: _unknown_brand}} = assigns) do
     ~H"""
     <i>
-      <%= gettext("Unknown recipe brand, ask a developer to implement component") %>: <%= @recipe.brand %>
+      {gettext("Unknown recipe brand, ask a developer to implement component")}: {@recipe.brand}
     </i>
-    <i><%= gettext("Settings") %>: <%= inspect(@recipe.settings) %></i>
+    <i>{gettext("Settings")}: {inspect(@recipe.settings)}</i>
     """
   end
 

@@ -3,7 +3,7 @@ defmodule FotohaeckerWeb.ErrorHelpers do
   Conveniences for translating and building error messages.
   """
 
-  use Phoenix.HTML
+  use Phoenix.Component
 
   @doc """
   Generates a list of error messages from a changeset.
@@ -20,16 +20,19 @@ defmodule FotohaeckerWeb.ErrorHelpers do
 
   @doc """
   Generates tag for inlined form input errors.
+
+  Errors of inputs the user hasn't interacted with yet are hidden
+  (LiveView 1.x replacement for `phx-feedback-for`).
   """
   def error_tag(form, field) do
-    form.source.errors
-    |> Keyword.get_values(field)
-    |> Enum.map(fn error ->
-      content_tag(:span, translate_error(error),
-        class: "invalid-feedback",
-        phx_feedback_for: input_name(form, field)
-      )
-    end)
+    errors =
+      if used_input?(form[field]), do: Keyword.get_values(form.source.errors, field), else: []
+
+    assigns = %{errors: errors}
+
+    ~H"""
+    <span :for={error <- @errors} class="invalid-feedback">{translate_error(error)}</span>
+    """
   end
 
   @doc """

@@ -48,8 +48,8 @@ defmodule FotohaeckerWeb.HeaderLive.NavigationComponent.SearchComponent do
       class="btn btn--transparent hover:bg-gray-200 border-none"
       phx-target={@myself}
     >
-      <Heroicons.arrow_right class="w-4 h-4 stroke-gray-800" alt="" />
-      <span class="sr-only"><%= gettext("submit") %></span>
+      <Heroicons.arrow_right class="w-4 h-4 stroke-gray-800" />
+      <span class="sr-only">{gettext("submit")}</span>
     </button>
     <button
       :if={@search_query !== ""}
@@ -58,8 +58,8 @@ defmodule FotohaeckerWeb.HeaderLive.NavigationComponent.SearchComponent do
       phx-click="search_reset"
       phx-target={@myself}
     >
-      <Heroicons.x_mark class="w-4 h-4 stroke-gray-800" alt="" />
-      <span class="sr-only"><%= gettext("clear search") %></span>
+      <Heroicons.x_mark class="w-4 h-4 stroke-gray-800" />
+      <span class="sr-only">{gettext("clear search")}</span>
     </button>
     """
   end
@@ -67,7 +67,7 @@ defmodule FotohaeckerWeb.HeaderLive.NavigationComponent.SearchComponent do
   defp search_input(assigns) do
     ~H"""
     <label class="sr-only" for="search_query">
-      <%= gettext("Search by title or tag") %>
+      {gettext("Search by title or tag")}
     </label>
     <input
       class={[
@@ -117,7 +117,7 @@ defmodule FotohaeckerWeb.HeaderLive.NavigationComponent.SearchComponent do
   defp search_result_list(%{result_count: 0} = assigns) do
     ~H"""
     <div class="text-gray-800 p-2">
-      <%= gettext("No results") %>
+      {gettext("No results")}
     </div>
     """
   end
@@ -125,13 +125,13 @@ defmodule FotohaeckerWeb.HeaderLive.NavigationComponent.SearchComponent do
   defp search_result_list(%{grouped_search_results: _grouped_search_results} = assigns) do
     ~H"""
     <div class="text-gray-800 p-2">
-      <%= ngettext(
+      {ngettext(
         "1 result",
         "%{count} results",
         @result_count
-      ) %>
+      )}
     </div>
-    <span class="sr-only"><%= gettext("search results") %></span>
+    <span class="sr-only">{gettext("search results")}</span>
     <%= for group <- @grouped_search_results |> Map.keys() do %>
       <.group_title group={group} />
       <ul
@@ -166,7 +166,7 @@ defmodule FotohaeckerWeb.HeaderLive.NavigationComponent.SearchComponent do
   defp search_result_item_link(assigns) do
     ~H"""
     <.link class="py-2 block w-full h-full link text-ellipsis overflow-hidden" href={@href}>
-      <%= @title %>
+      {@title}
     </.link>
     """
   end
@@ -174,7 +174,7 @@ defmodule FotohaeckerWeb.HeaderLive.NavigationComponent.SearchComponent do
   defp group_title(%{group: :user} = assigns) do
     ~H"""
     <div class="text-gray-800 font-bold p-2">
-      <%= gettext("Users") %>
+      {gettext("Users")}
     </div>
     """
   end
@@ -182,7 +182,7 @@ defmodule FotohaeckerWeb.HeaderLive.NavigationComponent.SearchComponent do
   defp group_title(%{group: :photo} = assigns) do
     ~H"""
     <div class="text-gray-800 font-bold p-2">
-      <%= gettext("Photos") %>
+      {gettext("Photos")}
     </div>
     """
   end
@@ -190,7 +190,7 @@ defmodule FotohaeckerWeb.HeaderLive.NavigationComponent.SearchComponent do
   defp group_title(assigns) do
     ~H"""
     <div class="text-gray-800 p-2">
-      <%= Atom.to_string(@group) %>
+      {Atom.to_string(@group)}
     </div>
     """
   end

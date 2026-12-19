@@ -136,6 +136,13 @@ if config_env() == :prod do
     ],
     secret_key_base: secret_key_base
 
+  # behind uberspace's proxy the request is plain http on `port`, and
+  # ueberauth >= 0.12 ignores x-forwarded-* headers, so pin the redirect_uri
+  config :ueberauth, Ueberauth,
+    providers: [
+      auth0: {Ueberauth.Strategy.Auth0, [callback_url: "https://#{host}/fh/auth/auth0/callback"]}
+    ]
+
   # ## Configuring the mailer
   #
   # In production you need to configure the mailer to use a different adapter.

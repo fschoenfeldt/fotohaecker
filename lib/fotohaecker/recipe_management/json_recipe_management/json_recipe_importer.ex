@@ -5,8 +5,6 @@ defmodule Fotohaecker.RecipeManagement.JsonRecipeManagement.JsonRecipeImporter d
   alias Fotohaecker.Content.Recipe
   alias Fotohaecker.Repo
 
-  require Logger
-
   # def import_succeeded_or_log(import_results) do
   #   import_results
   #   |> Enum.all?(fn

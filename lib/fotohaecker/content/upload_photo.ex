@@ -2,8 +2,6 @@ defmodule Fotohaecker.Content.UploadPhoto do
   @moduledoc """
   Uploads a photo and creates a photo record.
   """
-  require Logger
-
   use Gettext, backend: FotohaeckerWeb.Gettext
   alias Fotohaecker.Content
   alias Fotohaecker.Content.Photo
