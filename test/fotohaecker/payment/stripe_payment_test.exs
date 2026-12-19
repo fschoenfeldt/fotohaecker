@@ -86,8 +86,8 @@ defmodule Fotohaecker.Payment.StripePaymentTest do
   end
 
   # TODO: can't be tested without mocked Stripe API Module
-  @tag :skip
   describe "checkout/1" do
+    @describetag :skip
     test "returns a session" do
       user = %{
         app_metadata: %{

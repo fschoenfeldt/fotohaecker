@@ -16,6 +16,7 @@ defmodule FotohaeckerWeb.IndexLive.Home.UploadForm do
     ~H"""
     <.form
       :let={f}
+      id="upload_form"
       for={@photo_changeset}
       multipart={true}
       phx-submit={submit_action(@uploaded_photo)}

@@ -36,7 +36,7 @@ msgid "oldest"
 msgstr ""
 
 #: lib/fotohaecker_web/live/index_live/home/photo_component.ex:35
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:47
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:48
 #: lib/fotohaecker_web/live/photo_live/show.ex:58
 #, elixir-autogen, elixir-format
 msgid "photo %{title} on Fotohäcker"
@@ -47,22 +47,22 @@ msgstr ""
 msgid "sort by"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:113
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:114
 #, elixir-autogen, elixir-format
 msgid "the selected file can't be uploaded:"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:152
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:153
 #, elixir-autogen, elixir-format
 msgid "upload"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:151
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:152
 #, elixir-autogen, elixir-format
 msgid "uploading.."
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:87
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:88
 #, elixir-autogen, elixir-format
 msgid "drag the photo here or use the file button below"
 msgstr ""
@@ -82,7 +82,7 @@ msgstr ""
 msgid "go to photo %{title} on Fotohäcker"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:77
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:78
 #, elixir-autogen, elixir-format
 msgid "photo title"
 msgstr ""
@@ -168,7 +168,7 @@ msgstr ""
 msgid "Home"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:93
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:94
 #, elixir-autogen, elixir-format
 msgid "photo upload field"
 msgstr ""
@@ -188,7 +188,7 @@ msgstr ""
 msgid "Tags updated successfully."
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:184
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:185
 #, elixir-autogen, elixir-format
 msgid "generate using AI"
 msgstr ""
@@ -198,28 +198,28 @@ msgstr ""
 msgid "no tags"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:172
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:173
 #, elixir-autogen, elixir-format
 msgid "photo tags"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:52
-#: lib/fotohaecker_web/live/photo_live/show.ex:307
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:53
+#: lib/fotohaecker_web/live/photo_live/show.ex:308
 #, elixir-autogen, elixir-format
 msgid "saving.."
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:165
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:166
 #, elixir-autogen, elixir-format
 msgid "set tags for your uploaded photo"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:56
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:57
 #, elixir-autogen, elixir-format
 msgid "skip and go to photo"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:53
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:54
 #, elixir-autogen, elixir-format
 msgid "submit and go to photo"
 msgstr ""
@@ -229,37 +229,37 @@ msgstr ""
 msgid "tags"
 msgstr ""
 
-#: lib/fotohaecker_web/live/photo_live/show.ex:329
+#: lib/fotohaecker_web/live/photo_live/show.ex:330
 #, elixir-autogen, elixir-format
 msgid "cancel"
 msgstr ""
 
-#: lib/fotohaecker_web/live/photo_live/show.ex:320
+#: lib/fotohaecker_web/live/photo_live/show.ex:321
 #, elixir-autogen, elixir-format
 msgid "canceling.."
 msgstr ""
 
-#: lib/fotohaecker_web/live/photo_live/show.ex:422
+#: lib/fotohaecker_web/live/photo_live/show.ex:423
 #, elixir-autogen, elixir-format
 msgid "photo updated"
 msgstr ""
 
-#: lib/fotohaecker_web/live/photo_live/show.ex:314
+#: lib/fotohaecker_web/live/photo_live/show.ex:315
 #, elixir-autogen, elixir-format
 msgid "save"
 msgstr ""
 
-#: lib/fotohaecker_web/live/photo_live/show.ex:362
+#: lib/fotohaecker_web/live/photo_live/show.ex:363
 #, elixir-autogen, elixir-format
 msgid "edit field %{field}"
 msgstr ""
 
-#: lib/fotohaecker_web/live/photo_live/show.ex:289
+#: lib/fotohaecker_web/live/photo_live/show.ex:290
 #, elixir-autogen, elixir-format
 msgid "enter new %{field}"
 msgstr ""
 
-#: lib/fotohaecker_web/live/photo_live/show.ex:298
+#: lib/fotohaecker_web/live/photo_live/show.ex:299
 #, elixir-autogen, elixir-format
 msgid "photo %{field}"
 msgstr ""
@@ -302,17 +302,17 @@ msgid_plural "%{count} results"
 msgstr[0] ""
 msgstr[1] ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:139
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:140
 #, elixir-autogen, elixir-format
 msgid "upload progress"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:128
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:129
 #, elixir-autogen, elixir-format
 msgid "upload progress:"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:129
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:130
 #, elixir-autogen, elixir-format
 msgid "waiting for submission"
 msgstr ""
@@ -357,12 +357,12 @@ msgstr ""
 msgid "by user_id %{user_id}"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:99
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:100
 #, elixir-autogen, elixir-format
 msgid "accepted file types: .jpg, .jpeg."
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:102
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:103
 #, elixir-autogen, elixir-format
 msgid "metadata and exif data will be removed upon upload to ensure privacy."
 msgstr ""
@@ -378,7 +378,7 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: lib/fotohaecker_web/live/photo_live/show.ex:436
+#: lib/fotohaecker_web/live/photo_live/show.ex:437
 #, elixir-autogen, elixir-format
 msgid "photo deleted"
 msgstr ""
@@ -495,7 +495,7 @@ msgstr ""
 msgid "profile picture of %{nickname}"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:70
+#: lib/fotohaecker_web/live/index_live/home/upload_form.ex:71
 #, elixir-autogen, elixir-format
 msgid "title (maximum 32 characters)"
 msgstr ""

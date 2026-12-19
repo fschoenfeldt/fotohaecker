@@ -27,8 +27,9 @@
 
     ## ...or reconfigured (e.g. disable parallel execution of ex_unit in umbrella)
     # {:ex_unit, umbrella: [parallel: false]},
+    # gettext.extract recompiles the app, so wait for dialyzer reading the .beam files
     {:gettext, "mix gettext.extract --check-up-to-date",
-     fix: "mix gettext.extract --merge priv/gettext"},
+     fix: "mix gettext.extract --merge priv/gettext", deps: [:dialyzer]},
 
     ## custom new tools may be added (Mix tasks or arbitrary commands)
     # run phx_schema before any other tool

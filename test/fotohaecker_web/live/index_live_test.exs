@@ -95,7 +95,7 @@ defmodule FotohaeckerWeb.IndexLiveSyncTest do
 
     assert actual_before =~ "showing 5 out of 6 photos"
 
-    assert Enum.all?(6..2, fn photo_id ->
+    assert Enum.all?(6..2//-1, fn photo_id ->
              actual_before =~ "photo-#{photo_id}"
            end)
 

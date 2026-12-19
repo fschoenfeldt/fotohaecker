@@ -280,6 +280,7 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
     ~H"""
     <.form
       :let={f}
+      id={"photo_edit_#{@editing.field}"}
       for={@editing.changeset}
       class="border-2 border-dashed p-2 -mx-2 md:max-w-max"
       phx-change="edit_change"
