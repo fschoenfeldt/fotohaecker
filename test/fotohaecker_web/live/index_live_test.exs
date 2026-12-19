@@ -34,9 +34,21 @@ defmodule FotohaeckerWeb.IndexLiveTest do
       })
 
     expected =
-      "<span class=\"invalid-feedback\" phx-feedback-for=\"photo[title]\">should be at most 32 character(s)</span>"
+      "<span class=\"invalid-feedback\">should be at most 32 character(s)</span>"
 
     assert actual =~ expected
+  end
+
+  test "hides errors of untouched fields", %{conn: conn} do
+    {:ok, view, html} = live(conn, "/fh")
+    refute html =~ "invalid-feedback"
+
+    actual =
+      view
+      |> element(".upload_form")
+      |> render_change(%{photo: %{title: "", _unused_title: "", tags: "a"}})
+
+    refute actual =~ "invalid-feedback"
   end
 
   test "can handle 'user_display_options' params", %{conn: conn} do

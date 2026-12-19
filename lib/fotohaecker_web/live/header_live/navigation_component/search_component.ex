@@ -48,7 +48,7 @@ defmodule FotohaeckerWeb.HeaderLive.NavigationComponent.SearchComponent do
       class="btn btn--transparent hover:bg-gray-200 border-none"
       phx-target={@myself}
     >
-      <Heroicons.arrow_right class="w-4 h-4 stroke-gray-800" alt="" />
+      <Heroicons.arrow_right class="w-4 h-4 stroke-gray-800" />
       <span class="sr-only"><%= gettext("submit") %></span>
     </button>
     <button
@@ -58,7 +58,7 @@ defmodule FotohaeckerWeb.HeaderLive.NavigationComponent.SearchComponent do
       phx-click="search_reset"
       phx-target={@myself}
     >
-      <Heroicons.x_mark class="w-4 h-4 stroke-gray-800" alt="" />
+      <Heroicons.x_mark class="w-4 h-4 stroke-gray-800" />
       <span class="sr-only"><%= gettext("clear search") %></span>
     </button>
     """

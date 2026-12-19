@@ -309,7 +309,6 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
             <Heroicons.check
               mini
               class="w-4 h-4 fill-gray-800 dark:!fill-gray-200 group-hover:fill-white dark:group-hover:fill-gray-500"
-              alt=""
             />
             <div class="text-gray-800 dark:text-gray-200 group-hover:text-white">
               <%= gettext("save") %>
@@ -325,7 +324,6 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
             <Heroicons.no_symbol
               mini
               class="w-4 h-4 fill-gray-800 dark:!fill-gray-200 group-hover:fill-white dark:group-hover:fill-gray-500"
-              alt=""
             />
             <div class="text-gray-800 dark:text-gray-200 group-hover:text-white">
               <%= gettext("cancel") %>
@@ -392,21 +390,21 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
   def handle_event("edit_change", %{"photo" => params} = _params, socket) do
     change_params =
       params
-      |> Jason.encode!()
-      |> Jason.decode!(keys: :atoms!)
+      |> atomize_form_params()
       |> Map.update(:tags, nil, fn tags -> Content.to_tags(tags) end)
 
-    photo_changeset = Content.change_photo(socket.assigns.editing.photo, change_params)
+    # raw params keep the `_unused_*` markers that `error_tag/2` relies on
+    photo_changeset = %{
+      Content.change_photo(socket.assigns.editing.photo, change_params)
+      | params: params
+    }
 
     {:noreply,
      assign(socket, :editing, Map.put(socket.assigns.editing, :changeset, photo_changeset))}
   end
 
   def handle_event("edit_submit", %{"photo" => params} = _params, socket) do
-    change_params =
-      params
-      |> Jason.encode!()
-      |> Jason.decode!(keys: :atoms!)
+    change_params = atomize_form_params(params)
 
     changes =
       if change_params[:tags] !== nil do

@@ -11,6 +11,23 @@ defmodule FotohaeckerWeb.LiveHelpers do
   use Gettext, backend: FotohaeckerWeb.Gettext
 
   @doc """
+  Converts LiveView form params to an atom-keyed map.
+
+  Drops LiveView's `_unused_*` markers, whose atoms don't exist.
+
+  ## Examples
+
+      iex> LiveHelpers.atomize_form_params(%{"title" => "a", "_unused_title" => ""})
+      %{title: "a"}
+  """
+  def atomize_form_params(params) do
+    params
+    |> Map.reject(fn {key, _value} -> String.starts_with?(key, "_unused_") end)
+    |> Jason.encode!()
+    |> Jason.decode!(keys: :atoms!)
+  end
+
+  @doc """
   Renders a live component inside a modal.
 
   The rendered modal receives a `:return_to` option to properly update

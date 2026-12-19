@@ -17,7 +17,8 @@ defmodule FotohaeckerWeb.IndexLive.Home do
   }
 
   def mount(_params, _session, socket) do
-    photo_changeset = Content.change_photo(%Photo{}, @submission_params_default)
+    # no params yet, so `error_tag/2` hides the errors of the empty form
+    photo_changeset = %{Content.change_photo(%Photo{}, @submission_params_default) | params: %{}}
 
     socket =
       socket
@@ -120,10 +121,11 @@ defmodule FotohaeckerWeb.IndexLive.Home do
     {:noreply, push_navigate(socket, to: photo_route(id))}
   end
 
-  def handle_event("submission_change", %{"photo" => submission_params}, socket) do
-    submission_params = parse_params(socket, submission_params)
+  def handle_event("submission_change", %{"photo" => raw_params}, socket) do
+    submission_params = parse_params(socket, raw_params)
 
-    photo_changeset = Content.change_photo(%Photo{}, submission_params)
+    # raw params keep the `_unused_*` markers that `error_tag/2` relies on
+    photo_changeset = %{Content.change_photo(%Photo{}, submission_params) | params: raw_params}
 
     socket =
       socket
@@ -240,8 +242,7 @@ defmodule FotohaeckerWeb.IndexLive.Home do
   # TODO this should be moved to the Photo context to avoid duplication
   defp parse_params(socket, params) do
     params
-    |> Jason.encode!()
-    |> Jason.decode!(keys: :atoms!)
+    |> atomize_form_params()
     # maybe put file name if file provided
     |> maybe_put_file_name(socket.assigns.uploads.photo.entries)
     |> maybe_put_tags()
