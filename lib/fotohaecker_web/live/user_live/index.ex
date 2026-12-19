@@ -11,8 +11,8 @@ defmodule FotohaeckerWeb.UserLive.Index do
         {:ok, user} ->
           assign(socket, :current_user, user)
 
-        error ->
-          assign(socket, :error, error)
+        {:error, reason} ->
+          assign(socket, :error, reason)
       end
 
     {:ok, socket}
@@ -75,7 +75,7 @@ defmodule FotohaeckerWeb.UserLive.Index do
   attr(:current_user, :any)
   attr(:error, :any)
 
-  defp account_info(%{error: error} = assigns) when is_tuple(error) do
+  defp account_info(%{error: error} = assigns) when is_map(error) do
     ~H"""
     <p class="font-bold dark:text-gray-100">
       There was an error fetching your user information: {@error["statusCode"]}: {@error[
@@ -107,7 +107,7 @@ defmodule FotohaeckerWeb.UserLive.Index do
     """
   end
 
-  defp donation(%{error: error} = assigns) when is_tuple(error) do
+  defp donation(%{error: error} = assigns) when is_map(error) do
     ~H"""
     """
   end

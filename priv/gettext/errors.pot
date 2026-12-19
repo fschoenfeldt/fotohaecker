@@ -98,12 +98,12 @@ msgstr ""
 msgid "photo not found"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home.ex:218
+#: lib/fotohaecker_web/live/index_live/home.ex:216
 #, elixir-autogen, elixir-format
 msgid "Something went wrong uploading your photo: %{message}"
 msgstr ""
 
-#: lib/fotohaecker/content/upload_photo.ex:68
+#: lib/fotohaecker/content/upload_photo.ex:66
 #, elixir-autogen, elixir-format
 msgid "photo compression failed"
 msgstr ""

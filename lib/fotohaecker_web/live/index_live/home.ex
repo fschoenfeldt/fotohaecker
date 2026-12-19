@@ -9,8 +9,6 @@ defmodule FotohaeckerWeb.IndexLive.Home do
   alias FotohaeckerWeb.IndexLive.Home.IntroComponent
   alias FotohaeckerWeb.IndexLive.Home.PhotosComponent
 
-  require Logger
-
   @submission_params_default %{
     title: "",
     tags: [""]
