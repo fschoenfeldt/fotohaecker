@@ -240,7 +240,7 @@ defmodule FotohaeckerWeb.IndexLive.Home do
   # TODO this should be moved to the Photo context to avoid duplication
   defp parse_params(socket, params) do
     params
-    |> atomize_form_params()
+    |> take_form_params([:title, :tags])
     # maybe put file name if file provided
     |> maybe_put_file_name(socket.assigns.uploads.photo.entries)
     |> maybe_put_tags()

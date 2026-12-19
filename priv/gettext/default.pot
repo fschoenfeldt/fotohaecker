@@ -239,7 +239,7 @@ msgstr ""
 msgid "canceling.."
 msgstr ""
 
-#: lib/fotohaecker_web/live/photo_live/show.ex:423
+#: lib/fotohaecker_web/live/photo_live/show.ex:439
 #, elixir-autogen, elixir-format
 msgid "photo updated"
 msgstr ""
@@ -378,7 +378,7 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: lib/fotohaecker_web/live/photo_live/show.ex:437
+#: lib/fotohaecker_web/live/photo_live/show.ex:453
 #, elixir-autogen, elixir-format
 msgid "photo deleted"
 msgstr ""

@@ -11,20 +11,20 @@ defmodule FotohaeckerWeb.LiveHelpers do
   use Gettext, backend: FotohaeckerWeb.Gettext
 
   @doc """
-  Converts LiveView form params to an atom-keyed map.
+  Picks the allowed `fields` from string-keyed form params into an atom-keyed map.
 
-  Drops LiveView's `_unused_*` markers, whose atoms don't exist.
+  Everything else the client sends is dropped, e.g. LiveView's `_unused_*`
+  markers or schema fields it must not set, like `user_id`.
 
   ## Examples
 
-      iex> LiveHelpers.atomize_form_params(%{"title" => "a", "_unused_title" => ""})
+      iex> LiveHelpers.take_form_params(%{"title" => "a", "_unused_title" => "", "user_id" => "x"}, [:title, :tags])
       %{title: "a"}
   """
-  def atomize_form_params(params) do
-    params
-    |> Map.reject(fn {key, _value} -> String.starts_with?(key, "_unused_") end)
-    |> Jason.encode!()
-    |> Jason.decode!(keys: :atoms!)
+  def take_form_params(params, fields) do
+    for field <- fields, {:ok, value} <- [Map.fetch(params, Atom.to_string(field))], into: %{} do
+      {field, value}
+    end
   end
 
   @doc """

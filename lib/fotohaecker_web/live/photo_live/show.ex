@@ -366,17 +366,23 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
     """
   end
 
-  def handle_event("activate_edit_mode", %{"field" => field} = _params, socket) do
-    socket =
-      assign(socket,
-        editing: %{
-          field: field,
-          photo: socket.assigns.photo,
-          changeset: Content.change_photo(socket.assigns.photo, %{})
-        }
-      )
+  # the edit buttons are only rendered for the owner, but events can be sent by anyone
+  def handle_event("activate_edit_mode", %{"field" => field} = _params, socket)
+      when field in ~w(title tags) do
+    if Content.photo_owner?(socket.assigns.photo, socket.assigns.current_user) do
+      socket =
+        assign(socket,
+          editing: %{
+            field: field,
+            photo: socket.assigns.photo,
+            changeset: Content.change_photo(socket.assigns.photo, %{})
+          }
+        )
 
-    {:noreply, socket}
+      {:noreply, socket}
+    else
+      {:noreply, socket}
+    end
   end
 
   def handle_event("edit_mode_keydown", %{"key" => "Escape"}, socket) do
@@ -388,10 +394,15 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
     {:noreply, socket}
   end
 
-  def handle_event("edit_change", %{"photo" => params} = _params, socket) do
+  # `editing` is only set by "activate_edit_mode", which checks owner and field
+  def handle_event(
+        "edit_change",
+        %{"photo" => params} = _params,
+        %{assigns: %{editing: %{}}} = socket
+      ) do
     change_params =
       params
-      |> atomize_form_params()
+      |> take_form_params([String.to_existing_atom(socket.assigns.editing.field)])
       |> Map.update(:tags, nil, fn tags -> Content.to_tags(tags) end)
 
     # raw params keep the `_unused_*` markers that `error_tag/2` relies on
@@ -404,8 +415,13 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
      assign(socket, :editing, Map.put(socket.assigns.editing, :changeset, photo_changeset))}
   end
 
-  def handle_event("edit_submit", %{"photo" => params} = _params, socket) do
-    change_params = atomize_form_params(params)
+  def handle_event(
+        "edit_submit",
+        %{"photo" => params} = _params,
+        %{assigns: %{editing: %{}}} = socket
+      ) do
+    change_params =
+      take_form_params(params, [String.to_existing_atom(socket.assigns.editing.field)])
 
     changes =
       if change_params[:tags] !== nil do

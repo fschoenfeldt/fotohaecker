@@ -48,3 +48,6 @@ bin/*.ini*
 
 # auth0
 auth0/config.json
+
+# macOS
+.DS_Store

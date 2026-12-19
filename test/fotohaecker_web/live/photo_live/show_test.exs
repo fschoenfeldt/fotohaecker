@@ -65,6 +65,30 @@ defmodule FotohaeckerWeb.PhotoLive.ShowTest do
     assert actual =~ expected
   end
 
+  test "edits only the activated field, ignoring other params", %{conn: conn} do
+    photo = Fotohaecker.ContentFixtures.photo_fixture(%{title: "adastraperaspera"})
+
+    {:ok, view, _html} = live(conn, "/fh/en_US/photos/#{photo.id}")
+    render_hook(view, "activate_edit_mode", %{field: "title"})
+    render_submit(view, "edit_submit", %{photo: %{title: "new title", user_id: "attacker"}})
+
+    updated = Fotohaecker.Content.get_photo(photo.id)
+    assert updated.title == "new title"
+    assert updated.user_id == nil
+  end
+
+  test "can't activate edit mode for someone else's photo", %{conn: conn} do
+    photo = Fotohaecker.ContentFixtures.photo_fixture(%{user_id: "someone else"})
+
+    Mox.stub(Fotohaecker.UserManagement.UserManagementMock, :get, fn "someone else" ->
+      {:ok, %{id: "someone else", nickname: "someone"}}
+    end)
+
+    {:ok, view, _html} = live(conn, "/fh/en_US/photos/#{photo.id}")
+
+    refute render_hook(view, "activate_edit_mode", %{field: "title"}) =~ "edit_submit"
+  end
+
   test "throws error if photo not found", %{conn: conn} do
     assert_raise(PhotoNotFoundError, fn ->
       {:ok, _view, _html} = live(conn, "/fh/en_US/photos/12345")
