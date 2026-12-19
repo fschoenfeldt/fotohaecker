@@ -13,7 +13,7 @@ defmodule FotohaeckerWeb.HeaderLive.NavigationComponent.LanguageSelect do
       >
         <Heroicons.language mini class="h-4 w-4 dark:fill-gray-200" />
         <span class="sr-only sm:not-sr-only">
-          <%= gettext("change language") %>
+          {gettext("change language")}
         </span>
       </button>
       <ul
@@ -37,7 +37,7 @@ defmodule FotohaeckerWeb.HeaderLive.NavigationComponent.LanguageSelect do
                 class="flex text-gray-700 dark:text-gray-200 gap-2"
               >
                 <img src={url} class="w-10" alt="" />
-                <%= name %>
+                {name}
               </a>
             <% end %>
           </li>

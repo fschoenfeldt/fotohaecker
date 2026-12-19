@@ -19,7 +19,7 @@ defmodule FotohaeckerWeb.IndexLive.Home.IntroComponent do
       (length(@uploads.photo.entries) > 0 || @uploaded_photo) && "intro--fileselected"
     ]}>
       <h1 class="font-anton">
-        <%= gettext("Upload your photos, license-free.") %>
+        {gettext("Upload your photos, license-free.")}
       </h1>
       <UploadForm.render
         photo_changeset={@photo_changeset}

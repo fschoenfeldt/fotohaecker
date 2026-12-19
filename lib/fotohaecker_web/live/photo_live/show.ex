@@ -75,14 +75,14 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
             <% end %>
             <div class="flex space-x-4">
               <.download_link href={path} photo={@photo}>
-                <Heroicons.arrow_down_tray class="w-6 h-6 stroke-white" /> <%= gettext("Download") %>
+                <Heroicons.arrow_down_tray class="w-6 h-6 stroke-white" /> {gettext("Download")}
               </.download_link>
               <button
                 :if={Content.photo_owner?(@photo, @current_user)}
                 class="btn btn--red flex gap-2 w-max"
                 phx-click="show_delete_photo_confirmation_modal"
               >
-                <Heroicons.trash class="w-6 h-6 stroke-white" /> <%= gettext("Delete") %>
+                <Heroicons.trash class="w-6 h-6 stroke-white" /> {gettext("Delete")}
               </button>
             </div>
             <%= if @show_delete_photo_confirmation_modal do %>
@@ -105,21 +105,21 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
       title={gettext("Delete photo")}
       return_to={FotohaeckerWeb.LiveHelpers.photo_route(@photo.id)}
     >
-      <%= gettext("Are you sure you want to delete this photo?") %>
+      {gettext("Are you sure you want to delete this photo?")}
       <div class="flex gap-2">
         <button
           data-testid="confirm-delete-button"
           class="btn btn--red flex gap-2 w-max"
           phx-click="delete_photo"
         >
-          <Heroicons.trash class="w-6 h-6 stroke-white" /> <%= gettext("Delete") %>
+          <Heroicons.trash class="w-6 h-6 stroke-white" /> {gettext("Delete")}
         </button>
         <button
           data-testid="cancel-delete-button"
           class="btn btn--dark flex gap-2 w-max"
           phx-click={JS.dispatch("click", to: "#close")}
         >
-          <Heroicons.x_circle class="w-6 h-6 stroke-black" /> <%= gettext("Cancel") %>
+          <Heroicons.x_circle class="w-6 h-6 stroke-black" /> {gettext("Cancel")}
         </button>
       </div>
     </.modal>
@@ -154,7 +154,7 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
       title={gettext("download the photo %{title} from Fotohäcker", %{title: @photo.title})}
       download={@photo.file_name <> @photo.extension}
     >
-      <%= render_slot(@inner_block) %>
+      {render_slot(@inner_block)}
     </.link>
     """
   end
@@ -169,7 +169,7 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
         x-text={alpine_format_date(@photo.inserted_at)}
         class="text-gray-800 dark:text-gray-100"
       >
-        <%= gettext("uploaded on %{date}", %{date: @photo.inserted_at}) %>
+        {gettext("uploaded on %{date}", %{date: @photo.inserted_at})}
       </span>
       <.user_profile_link photo={@photo} />
     </p>
@@ -190,7 +190,7 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
     ~H"""
     <div class="flex items-end gap-x-1">
       <h1 data-testid="title" class="text-gray-800 dark:text-gray-100">
-        <%= @photo.title %>
+        {@photo.title}
       </h1>
       <.edit_button :if={@photo_owner?} field="title" />
     </div>
@@ -212,17 +212,17 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
     <div class="flex items-end gap-x-1">
       <%= if length(@photo.tags) == 0 do %>
         <p data-testid="tags" class="text-sm text-gray-800 dark:text-gray-100">
-          <%= gettext("no tags") %>
+          {gettext("no tags")}
         </p>
       <% else %>
         <div>
           <p class="text-gray-800 dark:text-gray-100">
-            <%= gettext("tags") %>
+            {gettext("tags")}
           </p>
           <ul data-testid="tags" class="flex flex-wrap gap-2">
             <%= for tag <- @photo.tags do %>
               <li class="text-sm text-gray-800 dark:text-gray-100 bg-gray-100 dark:bg-gray-800 border dark:border-gray-600 px-2 rounded">
-                <%= tag %>
+                {tag}
               </li>
             <% end %>
           </ul>
@@ -260,11 +260,11 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
               />
             <% _ -> %>
               <p class="text-xs text-gray-800">
-                <%= gettext("Brand: %{brand}", %{brand: @recipe.brand}) %>
+                {gettext("Brand: %{brand}", %{brand: @recipe.brand})}
               </p>
           <% end %>
           <.link href={recipe_route(@recipe.id)} class="text-md text-gray-800">
-            <%= @recipe.title %>
+            {@recipe.title}
           </.link>
         </div>
       </div>
@@ -286,7 +286,7 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
       phx-submit="edit_submit"
     >
       <label class="block text-gray-800 dark:text-gray-100" for={"photo_#{@editing.field}"}>
-        <%= gettext("enter new %{field}", %{field: @editing.field}) %>
+        {gettext("enter new %{field}", %{field: @editing.field})}
       </label>
       <div class="flex flex-wrap items-center gap-2">
         <%!-- # TODO: focus field after activating edit mode --%>
@@ -311,7 +311,7 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
               class="w-4 h-4 fill-gray-800 dark:!fill-gray-200 group-hover:fill-white dark:group-hover:fill-gray-500"
             />
             <div class="text-gray-800 dark:text-gray-200 group-hover:text-white">
-              <%= gettext("save") %>
+              {gettext("save")}
             </div>
           </button>
           <button
@@ -326,12 +326,12 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
               class="w-4 h-4 fill-gray-800 dark:!fill-gray-200 group-hover:fill-white dark:group-hover:fill-gray-500"
             />
             <div class="text-gray-800 dark:text-gray-200 group-hover:text-white">
-              <%= gettext("cancel") %>
+              {gettext("cancel")}
             </div>
           </button>
         </div>
       </div>
-      <%= error_tag(f, String.to_existing_atom(@editing.field)) %>
+      {error_tag(f, String.to_existing_atom(@editing.field))}
     </.form>
     """
   end
@@ -359,7 +359,7 @@ defmodule FotohaeckerWeb.PhotoLive.Show do
     >
       <Heroicons.pencil_square mini class="w-4 h-4 dark:fill-gray-200 group-hover:fill-white" />
       <div class="sr-only">
-        <%= gettext("edit field %{field}", %{field: @field}) %>
+        {gettext("edit field %{field}", %{field: @field})}
       </div>
     </button>
     """

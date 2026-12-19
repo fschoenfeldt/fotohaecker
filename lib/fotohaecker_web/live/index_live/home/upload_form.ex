@@ -28,7 +28,7 @@ defmodule FotohaeckerWeb.IndexLive.Home.UploadForm do
     >
       <%= if @uploaded_photo do %>
         <p>
-          <%= @uploaded_photo.title %>
+          {@uploaded_photo.title}
         </p>
         <%= with file_name <- @uploaded_photo.file_name,
                  extension <- @uploaded_photo.extension,
@@ -50,10 +50,10 @@ defmodule FotohaeckerWeb.IndexLive.Home.UploadForm do
         <% end %>
         <div class="flex flex-col gap-2">
           <button class="btn btn--green" type="submit" phx-disable-with={gettext("saving..")}>
-            <%= gettext("submit and go to photo") %>
+            {gettext("submit and go to photo")}
           </button>
           <.link class="block text-sm" href={photo_route(@uploaded_photo.id)}>
-            <%= gettext("skip and go to photo") %>
+            {gettext("skip and go to photo")}
           </.link>
         </div>
       <% else %>
@@ -67,7 +67,7 @@ defmodule FotohaeckerWeb.IndexLive.Home.UploadForm do
           <div class="w-full space-y-4">
             <div>
               <label for="photo_title">
-                <%= gettext("title (maximum 32 characters)") %>
+                {gettext("title (maximum 32 characters)")}
               </label>
               <%!-- # TODO is there any way to get the `maxlength` out of the model? --%>
               <input
@@ -80,42 +80,42 @@ defmodule FotohaeckerWeb.IndexLive.Home.UploadForm do
                 phx-debounce="150"
                 maxlength="32"
               />
-              <%= error_tag(f, :title) %>
+              {error_tag(f, :title)}
             </div>
             <div phx-drop-target={@uploads.photo.ref} class="dropzone">
               <div class="dark:text-gray-200" aria-hidden="true">
-                <%= gettext("drag the photo here or use the file button below") %>
+                {gettext("drag the photo here or use the file button below")}
               </div>
 
               <label>
                 <.live_file_input upload={@uploads.photo} required />
                 <span class="sr-only">
-                  <%= gettext("photo upload field") %>
+                  {gettext("photo upload field")}
                 </span>
               </label>
 
               <ul class="max-w-sm list-inside list-disc">
                 <li class="text-sm text-gray-700 dark:text-gray-200">
-                  <%= gettext("accepted file types: .jpg, .jpeg.") %>
+                  {gettext("accepted file types: .jpg, .jpeg.")}
                 </li>
                 <li class="text-sm text-gray-700 dark:text-gray-200">
-                  <%= gettext("metadata and exif data will be removed upon upload to ensure privacy.") %>
+                  {gettext("metadata and exif data will be removed upon upload to ensure privacy.")}
                 </li>
               </ul>
 
               <%= for entry <- @uploads.photo.entries do %>
                 <%= unless Enum.empty?(upload_errors(@uploads.photo, entry)) do %>
                   <div hidden>
-                    <%= inspect(entry) %>
+                    {inspect(entry)}
                   </div>
                   <div class="">
                     <div class="text-red-500">
-                      <%= gettext("the selected file can't be uploaded:") %>
+                      {gettext("the selected file can't be uploaded:")}
                     </div>
 
                     <ul class="list-disc list-inside">
                       <%= for err <- upload_errors(@uploads.photo, entry) do %>
-                        <li class="text-red-500"><%= error_to_string(err) %></li>
+                        <li class="text-red-500">{error_to_string(err)}</li>
                       <% end %>
                     </ul>
                   </div>
@@ -125,9 +125,9 @@ defmodule FotohaeckerWeb.IndexLive.Home.UploadForm do
             <%= for entry <- @uploads.photo.entries do %>
               <div>
                 <div aria-hidden="true">
-                  <%= gettext("upload progress:") %> <%= if entry.progress == 0,
+                  {gettext("upload progress:")} {if entry.progress == 0,
                     do: gettext("waiting for submission"),
-                    else: "#{entry.progress}%" %>
+                    else: "#{entry.progress}%"}
                 </div>
                 <progress
                   role="progressbar"
@@ -139,7 +139,7 @@ defmodule FotohaeckerWeb.IndexLive.Home.UploadForm do
                   aria-label={gettext("upload progress")}
                   class="w-full"
                 >
-                  <%= entry.progress %>%
+                  {entry.progress}%
                 </progress>
               </div>
             <% end %>
@@ -149,7 +149,7 @@ defmodule FotohaeckerWeb.IndexLive.Home.UploadForm do
               value={Content.from_tags(@submission_params.tags)}
             />
             <button class="btn btn--green" type="submit" phx-disable-with={gettext("uploading..")}>
-              <%= gettext("upload") %>
+              {gettext("upload")}
             </button>
           </div>
         </div>
@@ -162,7 +162,7 @@ defmodule FotohaeckerWeb.IndexLive.Home.UploadForm do
     ~H"""
     <div id="photo_tags__wrapper space-y-2">
       <label for="photo_tags">
-        <%= gettext("set tags for your uploaded photo") %>
+        {gettext("set tags for your uploaded photo")}
       </label>
       <div class="sm:flex gap-4">
         <input
@@ -181,10 +181,10 @@ defmodule FotohaeckerWeb.IndexLive.Home.UploadForm do
           disabled={length(@submission_params.tags) > 1}
         >
           <Heroicons.cpu_chip class="w-4 h-4 stroke-blue-600 group-hover:stroke-white" />
-          <div class="text-blue-600 group-hover:text-white"><%= gettext("generate using AI") %></div>
+          <div class="text-blue-600 group-hover:text-white">{gettext("generate using AI")}</div>
         </button>
       </div>
-      <%= error_tag(@f, :tags) %>
+      {error_tag(@f, :tags)}
     </div>
     """
   end

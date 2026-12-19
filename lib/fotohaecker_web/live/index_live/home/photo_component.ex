@@ -26,7 +26,7 @@ defmodule FotohaeckerWeb.IndexLive.Home.PhotoComponent do
           phx-hook="NavigateToPhoto"
         >
           <span class="sr-only">
-            <%= gettext("go to photo %{title} on Fotohäcker", %{title: title}) %>
+            {gettext("go to photo %{title} on Fotohäcker", %{title: title})}
           </span>
           <img
             class="w-full"
