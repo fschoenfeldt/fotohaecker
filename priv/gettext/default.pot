@@ -67,12 +67,12 @@ msgstr ""
 msgid "drag the photo here or use the file button below"
 msgstr ""
 
-#: lib/fotohaecker_web/live/live_helpers.ex:127
+#: lib/fotohaecker_web/live/live_helpers.ex:144
 #, elixir-autogen, elixir-format
 msgid "english"
 msgstr ""
 
-#: lib/fotohaecker_web/live/live_helpers.ex:121
+#: lib/fotohaecker_web/live/live_helpers.ex:138
 #, elixir-autogen, elixir-format
 msgid "german"
 msgstr ""
@@ -107,7 +107,7 @@ msgstr ""
 msgid "showing %{limit} out of %{amount} photos"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home.ex:209
+#: lib/fotohaecker_web/live/index_live/home.ex:211
 #, elixir-autogen, elixir-format
 msgid "Photo uploaded successfully."
 msgstr ""
@@ -163,7 +163,7 @@ msgstr ""
 msgid "your account"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home.ex:39
+#: lib/fotohaecker_web/live/index_live/home.ex:40
 #, elixir-autogen, elixir-format
 msgid "Home"
 msgstr ""
@@ -173,17 +173,17 @@ msgstr ""
 msgid "photo upload field"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home.ex:152
+#: lib/fotohaecker_web/live/index_live/home.ex:154
 #, elixir-autogen, elixir-format
 msgid "Something went wrong generating tags: %{error}"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home.ex:174
+#: lib/fotohaecker_web/live/index_live/home.ex:176
 #, elixir-autogen, elixir-format
 msgid "Something went wrong updating your photo: %{error}"
 msgstr ""
 
-#: lib/fotohaecker_web/live/index_live/home.ex:166
+#: lib/fotohaecker_web/live/index_live/home.ex:168
 #, elixir-autogen, elixir-format
 msgid "Tags updated successfully."
 msgstr ""
@@ -229,27 +229,27 @@ msgstr ""
 msgid "tags"
 msgstr ""
 
-#: lib/fotohaecker_web/live/photo_live/show.ex:331
+#: lib/fotohaecker_web/live/photo_live/show.ex:329
 #, elixir-autogen, elixir-format
 msgid "cancel"
 msgstr ""
 
-#: lib/fotohaecker_web/live/photo_live/show.ex:321
+#: lib/fotohaecker_web/live/photo_live/show.ex:320
 #, elixir-autogen, elixir-format
 msgid "canceling.."
 msgstr ""
 
-#: lib/fotohaecker_web/live/photo_live/show.ex:424
+#: lib/fotohaecker_web/live/photo_live/show.ex:422
 #, elixir-autogen, elixir-format
 msgid "photo updated"
 msgstr ""
 
-#: lib/fotohaecker_web/live/photo_live/show.ex:315
+#: lib/fotohaecker_web/live/photo_live/show.ex:314
 #, elixir-autogen, elixir-format
 msgid "save"
 msgstr ""
 
-#: lib/fotohaecker_web/live/photo_live/show.ex:364
+#: lib/fotohaecker_web/live/photo_live/show.ex:362
 #, elixir-autogen, elixir-format
 msgid "edit field %{field}"
 msgstr ""
@@ -342,17 +342,17 @@ msgstr ""
 msgid "Your Profile Link"
 msgstr ""
 
-#: lib/fotohaecker_web/live/live_helpers.ex:100
+#: lib/fotohaecker_web/live/live_helpers.ex:117
 #, elixir-autogen, elixir-format
 msgid "by %{user}"
 msgstr ""
 
-#: lib/fotohaecker_web/live/live_helpers.ex:95
+#: lib/fotohaecker_web/live/live_helpers.ex:112
 #, elixir-autogen, elixir-format
 msgid "by an anonymous user"
 msgstr ""
 
-#: lib/fotohaecker_web/live/live_helpers.ex:105
+#: lib/fotohaecker_web/live/live_helpers.ex:122
 #, elixir-autogen, elixir-format
 msgid "by user_id %{user_id}"
 msgstr ""
@@ -378,7 +378,7 @@ msgstr ""
 msgid "Delete"
 msgstr ""
 
-#: lib/fotohaecker_web/live/photo_live/show.ex:438
+#: lib/fotohaecker_web/live/photo_live/show.ex:436
 #, elixir-autogen, elixir-format
 msgid "photo deleted"
 msgstr ""
@@ -473,7 +473,7 @@ msgstr ""
 msgid "Note: Donations are for demonstrative purposes only!"
 msgstr ""
 
-#: lib/fotohaecker_web/live/live_helpers.ex:110
+#: lib/fotohaecker_web/live/live_helpers.ex:127
 #, elixir-autogen, elixir-format
 msgid "by user %{user_id}"
 msgstr ""
@@ -515,7 +515,7 @@ msgstr ""
 msgid "Delete photo"
 msgstr ""
 
-#: lib/fotohaecker_web/live/live_helpers.ex:56
+#: lib/fotohaecker_web/live/live_helpers.ex:73
 #, elixir-autogen, elixir-format
 msgid "close"
 msgstr ""
